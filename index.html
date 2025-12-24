@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+        body {
+            background-color: white;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Itim',cursive;
+
+        }
+
+        .love-text {
+            font-size: clamp(24px, 5vw, 48px);
+            color: #ff5c8a;
+            text-align: cetnet;
+            white-space: nowrap;
+            border-right: 3px solid #ff5c8a;
+            padding-right:5px ;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% {border-color: transparent;}
+            51%, 100% {border-color: #ff5c8a;}
+        }
+    </style>
+</head>
+<body>
+    <div class="love-text" id="text"></div>
+
+    <script>
+        const message = "Love ฉันรักคุณมากน่าา";
+        const textElement = document.getElementById("text")
+
+        let index = 0;
+        let isDeleing = false;
+
+        function typeEffect() {
+            if(!isDeleing) {
+                textElement.textContent = message.substring(0, index + 1);
+                index++;
+
+                if(index === message.length) {
+                    setTimeout(() => isDeleing = true, 1500 );
+
+                }
+            } else {
+                textElement.textContent = message.substring(0, index - 1);
+                index--;
+
+                if(index ===0){
+                    isDeleing = false;
+                }
+            } 
+            setTimeout(typeEffect, isDeleing ? 80: 120);
+        }
+        typeEffect();
+    </script>
+    
+</body>
+</html>
